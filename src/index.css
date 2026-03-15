@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: 'Fredoka One', cursive;
+}
+
+.cup-slot {
+  @apply w-[40px] h-[56px] xs:w-[52px] xs:h-[72px] sm:w-[84px] sm:h-[116px] rounded-xl border-2 border-dashed border-white/40
+         flex items-center justify-center transition-all duration-200 shrink-0;
+}
+
+.cup-slot-filled {
+  @apply border-solid border-white/60 bg-white/10;
+}
+
+.cup-slot-over {
+  @apply border-solid border-yellow-300 bg-yellow-300/20 scale-110;
+}
+
+.tray-slot {
+  @apply w-[40px] h-[56px] xs:w-[52px] xs:h-[72px] sm:w-[84px] sm:h-[116px] flex items-center justify-center shrink-0;
+}
+
+.dragging {
+  opacity: 0.5;
+}
+
+@keyframes reveal {
+  0% { transform: rotateY(90deg); opacity: 0; }
+  100% { transform: rotateY(0deg); opacity: 1; }
+}
+
+.reveal-cup {
+  animation: reveal 0.4s ease-out forwards;
+}
